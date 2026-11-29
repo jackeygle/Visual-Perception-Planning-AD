@@ -118,13 +118,6 @@ Completely rewritten from the original (which produced a simple 1×2 grid with e
 | 0016 | 209 | 0.339 | 0.229 | 0.503 |
 | 0018 | 339 | 0.437 | 0.479 | 0.398 |
 
-### Improvement Over Original Baseline
-
-| Version | STQ | AQ | IoU |
-|---------|------|------|------|
-| **Ours (epoch 180)** | **0.477** | **0.429** | **0.531** |
-| **Improvement** | **+47%** | **+87%** | **+16%** |
-
 ## Training Pipeline
 
 ```
