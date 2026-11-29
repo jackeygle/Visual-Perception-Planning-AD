@@ -32,7 +32,7 @@ The original repository had no pretraining support. We added a full Cityscapes p
 
 - **Top-K OHEM cross-entropy** (`_topk_cross_entropy`): Only backpropagates on the hardest 20% of pixels, focusing learning on difficult regions and reducing the impact of easy-to-classify pixels.
 - **Small instance weighting**: Instances smaller than 4096 pixels receive 3× higher loss weight, preventing the model from ignoring small/distant objects like pedestrians.
-- **Thing-only center heatmap loss**: MSE loss is now computed only on thing-class pixels (person, rider) instead of the full image, eliminating gradient dilution from background.
+- **Thing-only center heatmap loss**: MSE loss is now computed only on thing-class pixels (pedestrians and cars) instead of the full image, eliminating gradient dilution from background.
 - **Corrected motion offset targets** (`generate_motion_targets`): For each pixel in the current frame, the motion offset now correctly points to the center of the **same instance in the previous frame**. The original implementation had incorrect motion supervision.
 - **Separate motion weights**: Motion loss is only supervised on pixels that have a valid cross-frame instance correspondence, preventing incorrect gradients from unmatched regions.
 - **Configurable loss weights**: All loss coefficients (semantic, center, offset, motion, auxiliary) are exposed as CLI arguments for easy tuning.
